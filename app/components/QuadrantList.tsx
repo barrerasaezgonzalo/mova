@@ -19,7 +19,7 @@ export function QuadrantList() {
   const { insights, loading, generateInsight } = useQuadrantInsights(tasks);
 
   return (
-    <div className="grid w-full flex-1 grid-cols-1 gap-5 md:grid-cols-2">
+    <div className="grid w-full flex-1 grid-cols-1 gap-5 md:grid-cols-3">
       {QUADRANTS.map((quadrant) => {
         const quadrantKey = String(quadrant.id).toUpperCase() as QuadrantId;
 
@@ -46,7 +46,7 @@ export function QuadrantList() {
             onDragOver={(e) => handleDragOver(e, quadrantKey)}
             onDragLeave={handleDragLeave}
             onDrop={(e) => handleDrop(e, quadrantKey)}
-            className={`flex h-80 min-h-0 flex-col overflow-hidden rounded-xl border bg-zinc-900 shadow-lg transition-colors ${
+            className={`flex h-full min-h-0 flex-col overflow-hidden rounded-xl border bg-zinc-900 shadow-lg transition-colors ${
               isOver ? "border-orange-500" : "border-white/20"
             }`}
           >

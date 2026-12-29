@@ -23,7 +23,6 @@ export function QuadrantTasks({ task }: { task: Task }) {
   } = useTasksContext();
 
   const isExpanded = expandedTaskId === task.id;
-
   return (
     <li
       draggable
@@ -32,9 +31,9 @@ export function QuadrantTasks({ task }: { task: Task }) {
         setDraggedTaskId(null);
         setDragOverQuadrant(null);
       }}
-      className={`group relative  cursor-grab flex flex-col rounded-lg border border-white/20 bg-zinc-950/30 px-3.5 py-3 shadow-sm transition hover:border-zinc-700 hover:bg-zinc-950/50 ${
-        draggedTaskId === task.id ? "opacity-40" : "opacity-100"
-      }`}
+      className={`group relative flex cursor-grab flex-col rounded-lg border bg-zinc-950/30 px-3.5 py-3 shadow-sm transition hover:border-zinc-700 hover:bg-zinc-950/50 ${
+        task.featured ? "border-white/20" : "border-white/20"
+      } ${draggedTaskId === task.id ? "opacity-40" : "opacity-100"}`}
     >
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 flex-1 items-start gap-3">
@@ -54,19 +53,25 @@ export function QuadrantTasks({ task }: { task: Task }) {
           </button>
 
           <div className="flex min-w-0 flex-1 flex-col">
-            <span
-              className={`flex items-center gap-2 truncate text-sm ${
-                task.completed ? "text-zinc-500 line-through" : "text-zinc-100"
-              }`}
-            >
-              {task.title}
-
+            <div className="flex min-w-0 items-center gap-2">
               {task.featured && (
-                <span className="ml-2 inline-flex items-center gap-1.5 rounded border border-red-500/20 bg-red-500/10 px-2.5 py-0.5 text-[10px] text-red-400 select-none">
-                  featured
-                </span>
+                <span
+                  title="Featured"
+                  aria-label="Featured"
+                  className="h-2 w-2 shrink-0 rounded-full bg-rose-400 select-none"
+                />
               )}
-            </span>
+
+              <span
+                className={`min-w-0 truncate text-sm ${
+                  task.completed
+                    ? "text-zinc-500 line-through"
+                    : "text-zinc-100"
+                }`}
+              >
+                {task.title}
+              </span>
+            </div>
 
             {(task.dueDate || task.note) && (
               <div className="mr-2 mt-2 flex flex-wrap items-center gap-2.5 text-[11px]">

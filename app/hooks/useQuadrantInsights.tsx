@@ -15,7 +15,6 @@ function buildEmptyInsights(): InsightsMap {
     INBOX: "",
     ACTION: "",
     QUEUED: "",
-    IDEAS: "",
   };
 }
 
@@ -24,7 +23,6 @@ function buildLoadingState(): LoadingMap {
     INBOX: false,
     ACTION: false,
     QUEUED: false,
-    IDEAS: false,
   };
 }
 

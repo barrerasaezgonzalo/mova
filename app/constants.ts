@@ -2,7 +2,6 @@ const DEFAULT_QUADRANT_AI = {
   INBOX: "Clarify your shortest task to start.",
   ACTION: "No active tasks — pull one from INBOX.",
   QUEUED: "Nothing QUEUEDd yet — add a date.",
-  IDEAS: "Empty for now — save key notes.",
 } as const;
 
 export const QUADRANTS = [
@@ -26,12 +25,5 @@ export const QUADRANTS = [
     AI: DEFAULT_QUADRANT_AI.QUEUED,
     headerClass: "bg-amber-950/80 text-amber-200",
     badgeClass: "bg-amber-900 text-amber-200",
-  },
-  {
-    id: "IDEAS",
-    title: "IDEAS",
-    AI: DEFAULT_QUADRANT_AI.IDEAS,
-    headerClass: "bg-emerald-950/80 text-emerald-200",
-    badgeClass: "bg-emerald-900 text-emerald-200",
   },
 ] as const;

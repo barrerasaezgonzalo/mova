@@ -47,7 +47,7 @@ export function LogoutUser() {
                 className="rounded bg-red-900 text-zinc-50 hover:bg-red-800 transition-colors
                         cursor-pointer px-6 py-2.5 text-sm font-medium"
               >
-                Logout
+                Sign out
               </button>
             </div>
           </div>

@@ -79,7 +79,7 @@ export function CaptureForm() {
           </div>
         </div>
         <div className="flex w-full items-start gap-4">
-          <p className="relavite left-0 flex flex-col text-orange-400/70 text-xs">
+          <p className=" flex flex-col text-orange-400 font-bold text-xs">
             If it takes less than two minutes, don’t capture it—just do it.
           </p>
         </div>

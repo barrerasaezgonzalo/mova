@@ -8,6 +8,7 @@ import {
   createTask,
   updateTask,
   deleteTask,
+  insertReferenceNote,
 } from "../services/Tasks";
 
 function getErrorMessage(error: unknown): string {
@@ -197,25 +198,27 @@ export function useTasks() {
     setEditingTask({ ...task });
     setOpenMenuId(null);
   };
-
   const handleSaveEdit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!editingTask || !editingTask.title.trim()) return;
 
+    const nextQuadrant: QuadrantId = editingTask.featured
+      ? "ACTION"
+      : editingTask.quadrant;
+
     const updatedTask: Task = {
       ...editingTask,
       title: editingTask.title.trim(),
-      quadrant: (editingTask.featured
-        ? "action"
-        : editingTask.quadrant) as QuadrantId,
+      quadrant: nextQuadrant,
     };
 
     try {
-      await updateTask(updatedTask);
+      const savedTask = await updateTask(updatedTask);
+      const finalTask: Task = savedTask ?? updatedTask;
 
       setTasks((prev) =>
-        prev.map((task) => (task.id === editingTask.id ? updatedTask : task)),
+        prev.map((task) => (task.id === finalTask.id ? finalTask : task)),
       );
 
       setEditingTask(null);
@@ -283,6 +286,34 @@ export function useTasks() {
       setTasks(previousTasks);
     }
   };
+  const handleMoveToNotes = async () => {
+    if (!taskToDelete || !userId) return;
+
+    const taskToMove = taskToDelete;
+    const previousTasks = tasks;
+    const updatedTasks = tasks.filter((task) => task.id !== taskToMove.id);
+
+    setTasks(updatedTasks);
+    setTaskToDelete(null);
+
+    try {
+      await insertReferenceNote({
+        userId,
+        title: taskToMove.title,
+        content: taskToMove.note ?? "",
+        category: "reference",
+        featured: false,
+      });
+
+      await deleteTask(taskToMove.id);
+      setTasksError(null);
+    } catch (error) {
+      const message = getErrorMessage(error);
+      console.error("Error moving task to notes:", message);
+      setTasksError(message);
+      setTasks(previousTasks);
+    }
+  };
 
   const filteredTasks: Task[] = tasks.filter((task) =>
     task.title.toLowerCase().includes(search.toLowerCase()),
@@ -332,5 +363,6 @@ export function useTasks() {
     isImprovingNote,
     setIsImprovingNote,
     handleImproveNote,
+    handleMoveToNotes,
   };
 }

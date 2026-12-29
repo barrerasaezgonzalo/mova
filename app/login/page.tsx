@@ -58,7 +58,7 @@ export default function LoginPage() {
             : isProcessing
               ? "Processing..."
               : isLoggedIn
-                ? "Log out"
+                ? "Sign out"
                 : "Sign in with Google"}
         </button>
 

@@ -8,7 +8,6 @@ export function normalizeQuadrant(value: unknown): QuadrantId | null {
   if (normalized === "INBOX") return "INBOX";
   if (normalized === "ACTION" || normalized === "DO") return "ACTION";
   if (normalized === "QUEUED") return "QUEUED";
-  if (normalized === "IDEAS") return "IDEAS";
 
   return null;
 }

@@ -20,7 +20,7 @@ export function Header() {
         className="flex items-center text-zinc-400 gap-2 text-sm hover:text-rose-400 cursor-pointer ml-4"
       >
         <LogOut size={24} />
-        Logout
+        Sign out
       </div>
     </header>
   );

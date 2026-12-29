@@ -1,22 +1,12 @@
 import { supabase } from "../lib/supabaseClient";
-import { QuadrantId, Task } from "../types";
+import { DatabaseTask, QuadrantId, ReferenceNotePayload, Task } from "../types";
 
-interface DatabaseTask {
-  id: string;
-  user_id: string;
-  title: string;
-  featured: boolean;
-  due_date: string | null;
-  note: string;
-  completed: boolean;
-  quadrant: string;
-}
 function toDbQuadrant(value: string): string {
   const normalized = value.trim().toLowerCase();
 
   if (normalized === "action" || normalized === "do") return "action";
 
-  if (["inbox", "queued", "ideas"].includes(normalized)) {
+  if (["inbox", "queued"].includes(normalized)) {
     return normalized;
   }
 
@@ -31,7 +21,6 @@ function fromDbQuadrant(value: string): QuadrantId {
   }
 
   if (normalized === "queued") return "QUEUED";
-  if (normalized === "ideas") return "IDEAS";
 
   return "INBOX";
 }
@@ -121,4 +110,20 @@ export async function deleteTask(id: string): Promise<void> {
   const { error } = await supabase.from("mv_tasks").delete().eq("id", id);
 
   if (error) throw formatSupabaseError(error);
+}
+
+export async function insertReferenceNote(
+  payload: ReferenceNotePayload,
+): Promise<void> {
+  const { error } = await supabase.from("ws_notes").insert({
+    user_id: payload.userId,
+    title: payload.title,
+    content: payload.content,
+    category: payload.category,
+    featured: payload.featured,
+  });
+
+  if (error) {
+    throw error;
+  }
 }

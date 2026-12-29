@@ -40,7 +40,7 @@ export interface GroqChatCompletionResponse {
   }>;
 }
 
-export type QuadrantId = "INBOX" | "ACTION" | "QUEUED" | "IDEAS";
+export type QuadrantId = "INBOX" | "ACTION" | "QUEUED";
 
 interface RawTaskPayload {
   id?: unknown;
@@ -63,4 +63,23 @@ export interface TaskPayload {
 export interface QuadrantInsightsRequest {
   quadrant?: unknown;
   tasks?: RawTaskPayload[];
+}
+
+export interface DatabaseTask {
+  id: string;
+  user_id: string;
+  title: string;
+  featured: boolean;
+  due_date: string | null;
+  note: string;
+  completed: boolean;
+  quadrant: string;
+}
+
+export interface ReferenceNotePayload {
+  userId: string;
+  title: string;
+  content: string;
+  category: "reference";
+  featured: boolean;
 }
