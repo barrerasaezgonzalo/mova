@@ -1,15 +1,9 @@
 "use client";
 
 import { useState, type DragEvent } from "react";
-import { QuadrantId, Task } from "../types";
+import { QuadrantId, Task, UseDragDropProps } from "../types";
 import { updateTask } from "../services/Tasks";
 import { getErrorMessage } from "../lib/utils";
-
-interface UseDragDropProps {
-  tasks: Task[];
-  setTasks: React.Dispatch<React.SetStateAction<Task[]>>;
-  setTasksError: (error: string | null) => void;
-}
 
 export function useDragDrop({ tasks, setTasks, setTasksError }: UseDragDropProps) {
   const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);

@@ -1,12 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Task } from "../types";
-
-interface UseNoteImproverProps {
-  editingTask: Task | null;
-  setEditingTask: (task: Task | null) => void;
-}
+import { UseNoteImproverProps } from "../types";
 
 export function useNoteImprover({ editingTask, setEditingTask }: UseNoteImproverProps) {
   const [originalNote, setOriginalNote] = useState<string>("");

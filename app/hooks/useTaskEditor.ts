@@ -1,20 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { QuadrantId, Task } from "../types";
+import { QuadrantId, Task, UseTaskEditorProps } from "../types";
 import { createTask, updateTask, deleteTask, insertReferenceNote } from "../services/Tasks";
 import { getErrorMessage } from "../lib/utils";
 import { useAttachment } from "./useAttachment";
 import { useNoteImprover } from "./useNoteImprover";
-
-interface UseTaskEditorProps {
-  userId: string | null;
-  tasks: Task[];
-  setTasks: React.Dispatch<React.SetStateAction<Task[]>>;
-  setTasksError: (error: string | null) => void;
-  expandedTaskId: string | null;
-  setExpandedTaskId: (id: string | null) => void;
-}
 
 export function useTaskEditor({
   userId,

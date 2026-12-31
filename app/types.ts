@@ -85,3 +85,30 @@ export interface ReferenceNotePayload {
   category: "reference";
   featured: boolean;
 }
+
+
+export interface UseAttachmentProps {
+  userId: string | null;
+  editingTask: Task | null;
+  setEditingTask: (task: Task | null) => void;
+}
+
+export interface UseDragDropProps {
+  tasks: Task[];
+  setTasks: React.Dispatch<React.SetStateAction<Task[]>>;
+  setTasksError: (error: string | null) => void;
+}
+
+export interface UseNoteImproverProps {
+  editingTask: Task | null;
+  setEditingTask: (task: Task | null) => void;
+}
+
+export interface UseTaskEditorProps {
+  userId: string | null;
+  tasks: Task[];
+  setTasks: React.Dispatch<React.SetStateAction<Task[]>>;
+  setTasksError: (error: string | null) => void;
+  expandedTaskId: string | null;
+  setExpandedTaskId: (id: string | null) => void;
+}

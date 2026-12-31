@@ -1,15 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Task } from "../types";
+import { Task, UseAttachmentProps } from "../types";
 import { uploadAttachment, deleteAttachment } from "../services/Tasks";
 import { getErrorMessage } from "../lib/utils";
-
-interface UseAttachmentProps {
-  userId: string | null;
-  editingTask: Task | null;
-  setEditingTask: (task: Task | null) => void;
-}
 
 export function useAttachment({ userId, editingTask, setEditingTask }: UseAttachmentProps) {
   const [pendingAttachment, setPendingAttachment] = useState<File | null>(null);
