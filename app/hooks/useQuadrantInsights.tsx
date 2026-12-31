@@ -51,7 +51,7 @@ export function useQuadrantInsights(tasks: Task[]) {
           quadrant: task.quadrant,
           completed: task.completed,
           featured: task.featured,
-          dueDate: task.dueDate || null,
+          dueDate: task.dueDate,
         }));
 
         const response = await fetch("/api/quadrant-insights", {

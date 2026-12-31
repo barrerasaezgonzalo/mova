@@ -46,7 +46,7 @@ export function QuadrantList() {
             onDragOver={(e) => handleDragOver(e, quadrantKey)}
             onDragLeave={handleDragLeave}
             onDrop={(e) => handleDrop(e, quadrantKey)}
-            className={`flex h-full min-h-0 flex-col overflow-hidden rounded-xl border bg-zinc-900 shadow-lg transition-colors ${
+            className={`flex h-full min-h-0 flex-col overflow-hidden rounded border bg-zinc-900 shadow-lg transition-colors ${
               isOver ? "border-orange-500" : "border-white/20"
             }`}
           >

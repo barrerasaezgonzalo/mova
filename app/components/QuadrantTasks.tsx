@@ -3,6 +3,7 @@ import { useTasksContext } from "@/app/providers/TasksProvider";
 import {
   Circle,
   CircleCheck,
+  Paperclip,
   SquarePen,
   StickyNote,
   Trash,
@@ -31,9 +32,8 @@ export function QuadrantTasks({ task }: { task: Task }) {
         setDraggedTaskId(null);
         setDragOverQuadrant(null);
       }}
-      className={`group relative flex cursor-grab flex-col rounded-lg border bg-zinc-950/30 px-3.5 py-3 shadow-sm transition hover:border-zinc-700 hover:bg-zinc-950/50 ${
-        task.featured ? "border-white/20" : "border-white/20"
-      } ${draggedTaskId === task.id ? "opacity-40" : "opacity-100"}`}
+      className={`group relative flex cursor-grab flex-col rounded-lg border bg-zinc-950/30 px-3.5 py-3 shadow-sm transition hover:border-zinc-700 hover:bg-zinc-950/50 ${task.featured ? "border-white/20" : "border-white/20"
+        } ${draggedTaskId === task.id ? "opacity-40" : "opacity-100"}`}
     >
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 flex-1 items-start gap-3">
@@ -41,9 +41,8 @@ export function QuadrantTasks({ task }: { task: Task }) {
             type="button"
             onClick={() => handleToggleComplete(task.id)}
             aria-label="Mark as complete"
-            className={`flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full transition ${
-              task.completed ? "text-zinc-950" : "text-transparent"
-            }`}
+            className={`flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full transition ${task.completed ? "text-zinc-950" : "text-transparent"
+              }`}
           >
             {task.completed ? (
               <CircleCheck className="h-5 w-5 text-emerald-500" />
@@ -63,17 +62,16 @@ export function QuadrantTasks({ task }: { task: Task }) {
               )}
 
               <span
-                className={`min-w-0 truncate text-sm ${
-                  task.completed
-                    ? "text-zinc-500 line-through"
-                    : "text-zinc-100"
-                }`}
+                className={`min-w-0 truncate text-sm ${task.completed
+                  ? "text-zinc-500 line-through"
+                  : "text-zinc-100"
+                  }`}
               >
                 {task.title}
               </span>
             </div>
 
-            {(task.dueDate || task.note) && (
+            {(task.dueDate || task.note || task.attachmentUrl) && (
               <div className="mr-2 mt-2 flex flex-wrap items-center gap-2.5 text-[11px]">
                 {task.dueDate && (
                   <span className="flex items-center gap-1 text-zinc-400">
@@ -93,6 +91,18 @@ export function QuadrantTasks({ task }: { task: Task }) {
                       )}
                     </span>
                   </span>
+                )}
+                {task.attachmentUrl && (
+                  <a
+                    href={task.attachmentUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="flex items-center gap-1 text-zinc-500 hover:text-zinc-300 transition-colors"
+                  >
+                    <Paperclip size={11} />
+                    {task.attachmentUrl.split("/").pop()}
+                  </a>
                 )}
               </div>
             )}

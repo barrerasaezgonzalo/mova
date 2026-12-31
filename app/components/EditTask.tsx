@@ -3,14 +3,14 @@ import { useTasksContext } from "../providers/TasksProvider";
 import { EditTaskForm } from "./EditTaskForm";
 
 export function EditTask() {
-  const { editingTask, setEditingTask, handleSaveEdit } = useTasksContext();
+  const { editingTask, handleCloseEdit, handleSaveEdit } = useTasksContext();
 
   if (!editingTask) return null;
 
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-      onClick={() => setEditingTask(null)}
+      onClick={handleCloseEdit}
     >
       <form
         onSubmit={handleSaveEdit}
@@ -26,7 +26,7 @@ export function EditTask() {
         <div className="mt-6 flex justify-end gap-2.5 border-t border-white/10 pt-4">
           <button
             type="button"
-            onClick={() => setEditingTask(null)}
+            onClick={handleCloseEdit}
             className="cursor-pointer rounded border border-white/20 bg-zinc-800 px-4 py-2 text-sm font-medium text-zinc-300 transition hover:bg-zinc-700"
           >
             Cancel

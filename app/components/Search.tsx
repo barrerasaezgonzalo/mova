@@ -5,7 +5,7 @@ export function Search() {
   const { search, setSearch } = useTasksContext();
 
   return (
-    <div className="flex items-center gap-2 ml-auto ">
+    <div className="flex items-center gap-2 w-full">
       <div className="relative">
         <input
           autoFocus

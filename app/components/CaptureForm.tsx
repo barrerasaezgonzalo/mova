@@ -6,7 +6,7 @@ export function CaptureForm() {
     title,
     setTitle,
     featured,
-    setfeatured,
+    setFeatured,
     dueDate,
     setDueDate,
     handleAddTask,
@@ -43,7 +43,7 @@ export function CaptureForm() {
               <input
                 type="checkbox"
                 checked={featured}
-                onChange={(e) => setfeatured(e.target.checked)}
+                onChange={(e) => setFeatured(e.target.checked)}
                 className="h-4 w-4 appearance-none cursor-pointer border border-white/20 bg-zinc-800
                         checked:border-orange-400 checked:bg-orange-400
                         after:block after:text-center after:text-xs after:font-bold after:leading-3.5 after:text-zinc-950
@@ -55,8 +55,8 @@ export function CaptureForm() {
           <div className="flex items-center gap-2">
             <input
               type="date"
-              value={dueDate}
-              onChange={(e) => setDueDate(e.target.value)}
+              value={dueDate ?? ""}
+              onChange={(e) => setDueDate(e.target.value || null)}
               onClick={(e) => {
                 const input = e.currentTarget;
                 if (typeof input.showPicker === "function") {

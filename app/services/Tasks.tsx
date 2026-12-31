@@ -30,10 +30,11 @@ function mapTask(data: DatabaseTask): Task {
     id: data.id,
     title: data.title,
     featured: data.featured,
-    dueDate: data.due_date ?? "",
+    dueDate: data.due_date ?? null,
     note: data.note,
     completed: data.completed,
     quadrant: fromDbQuadrant(data.quadrant),
+    attachmentUrl: data.attachment_url ?? null,
   };
 }
 
@@ -99,10 +100,40 @@ export async function updateTask(task: Task): Promise<void> {
       note: task.note,
       completed: task.completed,
       quadrant: toDbQuadrant(task.quadrant),
+      attachment_url: task.attachmentUrl ?? null,
       updated_at: new Date().toISOString(),
     })
     .eq("id", task.id);
 
+  if (error) throw formatSupabaseError(error);
+}
+
+export async function uploadAttachment(
+  userId: string,
+  taskId: string,
+  file: File,
+): Promise<string> {
+  const ext = file.name.split(".").pop();
+  const path = `public/${userId}/${taskId}/${Date.now()}.${ext}`;
+
+  const { error } = await supabase.storage
+    .from("barrerasaez")
+    .upload(path, file, { upsert: true });
+
+  if (error) throw formatSupabaseError(error);
+
+  const { data } = supabase.storage.from("barrerasaez").getPublicUrl(path);
+
+  return data.publicUrl;
+}
+
+export async function deleteAttachment(attachmentUrl: string): Promise<void> {
+  const marker = "/object/public/barrerasaez/";
+  const idx = attachmentUrl.indexOf(marker);
+  if (idx === -1) return;
+  const path = attachmentUrl.slice(idx + marker.length);
+
+  const { error } = await supabase.storage.from("barrerasaez").remove([path]);
   if (error) throw formatSupabaseError(error);
 }
 

@@ -2,10 +2,11 @@ export interface Task {
   id: string;
   title: string;
   featured: boolean;
-  dueDate: string;
+  dueDate: string | null;
   note: string;
   completed: boolean;
   quadrant: QuadrantId;
+  attachmentUrl: string | null;
 }
 
 export type InsightsMap = Record<QuadrantId, string>;
@@ -74,6 +75,7 @@ export interface DatabaseTask {
   note: string;
   completed: boolean;
   quadrant: string;
+  attachment_url: string | null;
 }
 
 export interface ReferenceNotePayload {

@@ -3,6 +3,7 @@ import { Header } from "./components/Header";
 import { CaptureForm } from "./components/CaptureForm";
 import { useTasksContext } from "./providers/TasksProvider";
 import { QuadrantList } from "./components/QuadrantList";
+import { CalendarView } from "./components/CalendarView";
 import { EditTask } from "./components/EditTask";
 import { RemoveTask } from "./components/RemoveTask";
 import { useAuth } from "./hooks/useAuth";
@@ -12,7 +13,7 @@ import { useEffect } from "react";
 import { Dock } from "./components/Dock";
 
 export function MovaBoard() {
-  const { openMenuId, setOpenMenuId } = useTasksContext();
+  const { openMenuId, setOpenMenuId, view } = useTasksContext();
   const { user, loading } = useAuth();
   const router = useRouter();
 
@@ -41,7 +42,7 @@ export function MovaBoard() {
         <div className="flex min-h-screen max-w-7xl mx-auto flex-col gap-6 bg-zinc-950 px-4 py-6 lg:px-10 font-mono">
           <Header />
           <CaptureForm />
-          <QuadrantList />
+          {view === "calendar" ? <CalendarView /> : <QuadrantList />}
           <EditTask />
           <RemoveTask />
           <LogoutUser />
